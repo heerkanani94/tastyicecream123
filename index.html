@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasty Ice-Cream | Bodakdev, Ahmedabad</title>
+<meta name="claude:search" content="Website for Tasty Ice-Cream, an ice-cream shop in Bodakdev, Ahmedabad. Shows flavours with prices, an inquiry form that sends the enquiry by WhatsApp or email, opening hours (5 pm to 10 pm, Monday to Saturday), address and contact details. Playful pink and cream design.">
+<style>
+:root{--bg:#fff7f0;--card:#ffffff;--ink:#3b2a2a;--muted:#7a6460;--pink:#e8457c;--mint:#2fb59a;--choc:#6b3f2a;--soft:#ffe3ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241a1a;--card:#2f2323;--ink:#fbeee8;--muted:#cdb3ac;--pink:#ff7aa5;--mint:#5fd6bb;--soft:#3d2a31}}
+:root[data-theme="dark"]{--bg:#241a1a;--card:#2f2323;--ink:#fbeee8;--muted:#cdb3ac;--pink:#ff7aa5;--mint:#5fd6bb;--soft:#3d2a31}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Trebuchet MS",serif;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;flex-wrap:wrap;gap:8px}
+.logo{font-weight:700;font-size:1.3rem;color:var(--pink)}
+nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-family:system-ui,sans-serif;font-size:.95rem}
+nav a:hover{color:var(--pink)}
+.hero{text-align:center;padding:48px 5% 56px;background:var(--soft);border-radius:0 0 40px 40px}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);margin:8px 0;color:var(--pink)}
+.hero p{max-width:520px;margin:0 auto 22px;color:var(--muted)}
+.cone{font-size:4rem}
+.btn{display:inline-block;background:var(--pink);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-family:system-ui,sans-serif;font-weight:600}
+.btn.alt{background:transparent;color:var(--pink);border:2px solid var(--pink);margin-left:8px}
+section{padding:56px 5%;max-width:1000px;margin:0 auto}
+h2{text-align:center;font-size:2rem;margin:0 0 28px;color:var(--choc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--pink)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.card{background:var(--card);border-radius:20px;padding:22px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.card .e{font-size:2.4rem}
+.card h3{margin:6px 0;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.price{display:inline-block;margin-top:10px;background:var(--soft);color:var(--pink);font-family:system-ui,sans-serif;font-weight:700;font-size:1.1rem;padding:4px 16px;border-radius:20px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.info .card{text-align:left}
+.info a{color:var(--pink);word-break:break-word}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.95rem}
+td{padding:6px 0;border-bottom:1px dashed var(--muted)}
+td:last-child{text-align:right}
+.closed{color:var(--pink)}
+.form{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 4px 14px rgba(0,0,0,.08);font-family:system-ui,sans-serif}
+.form label{display:block;font-weight:600;margin:14px 0 6px;font-size:.95rem}
+.form input{width:100%;padding:11px 14px;border:1.5px solid var(--muted);border-radius:12px;font-size:1rem;background:var(--bg);color:var(--ink)}
+.form input:focus{outline:2px solid var(--pink);border-color:var(--pink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.items{display:grid;gap:8px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);padding:8px 14px;border-radius:12px}
+.item input{width:80px;text-align:center;padding:6px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.actions button{flex:1;min-width:180px;border:0;cursor:pointer;color:#fff;padding:13px;border-radius:30px;font-size:1rem;font-weight:600}
+.wa{background:#25a244}.em{background:var(--pink)}
+.err{color:var(--pink);font-weight:600;margin-top:12px;min-height:1.2em}
+.note{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+footer{text-align:center;padding:28px 5%;color:var(--muted);font-family:system-ui,sans-serif;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🍦 Tasty Ice-Cream</div>
+  <nav><a href="#flavours">Flavours</a><a href="#visit">Visit</a><a href="#inquiry">Inquiry</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="hero">
+  <div class="cone">🍨</div>
+  <h1>Tasty Ice-Cream</h1>
+  <p>Scoops of happiness, served fresh every evening in Bodakdev, Ahmedabad.</p>
+  <a class="btn" href="#visit">Find Us</a><a class="btn alt" href="tel:+919825009771">Call Now</a>
+</div>
+
+<section id="flavours">
+  <h2>Our Flavours &amp; Prices</h2>
+  <div class="grid">
+    <div class="card"><div class="e">🍦</div><h3>Vanilla</h3><p>A classic that goes with everything.</p><span class="price">₹40</span></div>
+    <div class="card"><div class="e">🥭</div><h3>Mango</h3><p>The taste of summer in every scoop.</p><span class="price">₹50</span></div>
+    <div class="card"><div class="e">🍫</div><h3>Chocolate</h3><p>Rich, creamy and made for chocolate lovers.</p><span class="price">₹60</span></div>
+    <div class="card"><div class="e">🌰</div><h3>Kesar Pista</h3><p>Saffron and pistachio, a true Indian favourite.</p><span class="price">₹65</span></div>
+    <div class="card"><div class="e">🥜</div><h3>Butterscotch</h3><p>Crunchy, caramel-sweet goodness.</p><span class="price">₹70</span></div>
+  </div>
+</section>
+
+<section id="visit">
+  <h2>Visit Us</h2>
+  <div class="info">
+    <div class="card">
+      <h3>🕔 Opening Hours</h3>
+      <table>
+        <tr><td>Monday – Saturday</td><td>5:00 PM – 10:00 PM</td></tr>
+        <tr><td>Sunday</td><td class="closed">Closed</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>📍 Address</h3>
+      <p>Tasty Ice-Cream<br>Platinum Plaza<br>Bodakdev, Ahmedabad 380054</p>
+      <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Platinum+Plaza+Bodakdev+Ahmedabad+380054" target="_blank" rel="noopener">Open in Google Maps →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="inquiry">
+  <h2>Send Us an Inquiry</h2>
+  <div class="form">
+    <div class="row">
+      <div><label for="cn">Your name</label><input id="cn" type="text" autocomplete="name" placeholder="Full name"></div>
+      <div><label for="cm">Mobile number</label><input id="cm" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number"></div>
+    </div>
+    <label for="ce">Email</label><input id="ce" type="email" autocomplete="email" placeholder="you@example.com">
+    <label>Items &amp; quantity</label>
+    <div class="items" id="items"></div>
+    <div class="err" id="err" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="wa" id="sendWa">Send on WhatsApp</button>
+      <button type="button" class="em" id="sendEm">Send by Email</button>
+    </div>
+    <p class="note">Your inquiry opens in WhatsApp or your email app, ready to send. Tap Send there to deliver it to us.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Get in Touch</h2>
+  <div class="info">
+    <div class="card"><h3>📞 Phone</h3><p><a href="tel:+919825009771">9825009771</a></p></div>
+    <div class="card"><h3>✉️ Email</h3><p><a href="mailto:kananiheer5416@gmail.com">kananiheer5416@gmail.com</a></p></div>
+  </div>
+</section>
+
+<footer>© <span id="y">2026</span> Tasty Ice-Cream · Platinum Plaza, Bodakdev, Ahmedabad</footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+var MENU=[['Vanilla',40],['Mango',50],['Chocolate',60],['Kesar Pista',65],['Butterscotch',70]];
+var WA='919825009771',MAIL='kananiheer5416@gmail.com';
+var box=document.getElementById('items');
+MENU.forEach(function(m,i){var d=document.createElement('div');d.className='item';
+d.innerHTML='<span>'+m[0]+' (₹'+m[1]+')</span><input type="number" min="0" max="99" value="0" id="q'+i+'" aria-label="'+m[0]+' quantity">';box.appendChild(d);});
+function build(){
+ var n=document.getElementById('cn').value.trim(),m=document.getElementById('cm').value.replace(/\D/g,''),e=document.getElementById('ce').value.trim(),err=document.getElementById('err');
+ var lines=[],total=0;
+ MENU.forEach(function(x,i){var q=parseInt(document.getElementById('q'+i).value,10)||0;if(q>0){lines.push('- '+x[0]+' x '+q+' = ₹'+(q*x[1]));total+=q*x[1];}});
+ if(!n){err.textContent='Please enter your name.';return null;}
+ if(m.length<10){err.textContent='Please enter a valid 10-digit mobile number.';return null;}
+ if(!/^\S+@\S+\.\S+$/.test(e)){err.textContent='Please enter a valid email address.';return null;}
+ if(!lines.length){err.textContent='Please choose at least one item and quantity.';return null;}
+ err.textContent='';
+ return 'New inquiry - Tasty Ice-Cream\n\nName: '+n+'\nMobile: '+m+'\nEmail: '+e+'\n\nItems:\n'+lines.join('\n')+'\n\nTotal: ₹'+total;
+}
+function go(url,blank){var a=document.createElement('a');a.href=url;if(blank){a.target='_blank';a.rel='noopener';}document.body.appendChild(a);a.click();a.remove();}
+document.getElementById('sendWa').addEventListener('click',function(){var t=build();if(t)go('https://wa.me/'+WA+'?text='+encodeURIComponent(t),true);});
+document.getElementById('sendEm').addEventListener('click',function(){var t=build();if(t)go('mailto:'+MAIL+'?subject='+encodeURIComponent('New inquiry - Tasty Ice-Cream')+'&body='+encodeURIComponent(t),false);});
+</script>
+</body>
+</html>
